@@ -1,6 +1,3 @@
-// MyNetworkChat: учебный одноранговый чат для Windows, протокол ITTOP/1.
-// UDP: обнаружение через HELLO/BYE; TCP: личные сообщения через MSG/ACK.
-// В сеть передаётся строка UTF-8, а не двоичное представление структуры C++.
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <windows.h>
@@ -24,12 +21,10 @@ using std::string;
 using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
 constexpr unsigned short Port = 49500;
-// Широковещательный адрес сети аудитории. Для другой подсети измени его и пересобери проект.
 constexpr char BROADCAST_IP[] = "10.1.255.255";
 constexpr size_t MaxFrame = 32768;
 constexpr auto IoTimeout = 2s;
 
-// На проводе всегда UTF-8. Терминал Windows получает UTF-16, трубы получают UTF-8.
 string utf8(const std::wstring& w) {
     int n = int(w.size());
     int size = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, w.data(), n, nullptr, 0, nullptr, nullptr);
@@ -62,7 +57,6 @@ public:
             if (result.ends_with('\r')) result.pop_back();
             return true;
         }
-        // Ввод и редактирование ведёт сама консоль: байты UTF-8 не используются как ширина строки.
         std::wstring line;
         wchar_t buf[512];
         do {
@@ -106,7 +100,6 @@ std::optional<Packet> decode(string data, bool tcp) {
     }
     p.text = data.substr(pos);
     if (!valid_id(p.id) || !valid_nick(p.nick)) return {};
-    // Некоторые клиенты добавляют один лишний | после пустого поля. Это не относится к MSG.
     bool control = tcp ? p.type == "ACK" : (p.type == "HELLO" || p.type == "BYE");
     if (control && p.text == "|") p.text.clear();
     if (!tcp && (p.type == "HELLO" || p.type == "BYE") && p.text.empty()) return p;
@@ -114,7 +107,7 @@ std::optional<Packet> decode(string data, bool tcp) {
     return {};
 }
 
-using Ip = ULONG; // IPv4 хранится в сетевом порядке байтов.
+using Ip = ULONG;
 Ip parse_ip(const string& s) {
     IN_ADDR addr{};
     if (InetPtonA(AF_INET, s.c_str(), &addr) != 1) throw std::runtime_error("Некорректный IPv4: " + s);
@@ -165,7 +158,7 @@ public:
         auto us = std::chrono::duration_cast<std::chrono::microseconds>(deadline - Clock::now()).count();
         if (us <= 0) return false;
         timeval wait{long(us / 1000000), long(us % 1000000)};
-        fd_set io{1, {s}}, bad = io; // В каждой группе select один и тот же сокет.
+        fd_set io{1, {s}}, bad = io;
         int n = select(0, writing ? nullptr : &io, writing ? &io : nullptr, &bad, &wait);
         require(n != SOCKET_ERROR, "select");
         return n > 0;
@@ -218,7 +211,6 @@ public:
     }
 };
 
-// TCP — поток байтов: обе стороны передают полные строки, а не считают recv() сообщением.
 class TcpStream {
 public:
     static void write(const Socket& sock, const string& data, Clock::time_point end) {
@@ -333,7 +325,7 @@ Identity identify(Console& io) {
     }
 }
 void list_peers(Console& io, PeerTable& peers) {
-    auto list = peers.snapshot(); // Не держим mutex во время вывода в консоль.
+    auto list = peers.snapshot();
     string output = "В сети: " + std::to_string(list.size());
     for (auto& [id, peer] : list) output += "\n" + id + "  " + peer.nick + "  " + format_ip(peer.ip);
     io.print(output);
@@ -360,7 +352,6 @@ void commands(Console& io, PeerTable& peers, const Identity& me, const TcpClient
 }
 
 int chat(Console& io, const Settings& cfg) {
-    // Здесь создаются сокеты. При ошибке bind приложение не притворяется запущенным.
     UdpSocket udp(cfg.local);
     TcpServer server(cfg.local);
     TcpClient client(cfg.local);
@@ -399,7 +390,7 @@ int chat(Console& io, const Settings& cfg) {
     });
     commands(io, peers, me, client);
     broadcaster.request_stop(); listener.request_stop(); tcp_thread.request_stop();
-    broadcaster.join(); // Последним UDP-пакетом должен быть BYE, а не запоздалый HELLO.
+    broadcaster.join();
     if (!udp.announce(bye, cfg.destinations)) io.print("Не удалось отправить BYE.");
     listener.join(); tcp_thread.join();
     io.print("Сетевые потоки завершены.");
