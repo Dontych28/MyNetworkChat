@@ -1,0 +1,8 @@
+﻿Visual Studio Insiders DTE, isolated Debug x64 process on loopback.
+08:23:25.546 Created dedicated VS 18.0
+08:23:25.548 Start isolated debugger without changing the user solution configuration.
+08:23:25.843 Breakpoint count=1; line=297; condition=client != (SOCKET)-1
+08:23:26.093 Target PID 17796
+08:23:26.904 Attached native debugger.
+08:23:27.756 Hit thread=11064 frame=TcpServer::run client=672
+08:23:27.982 Resumed and received expected protocol ACK.

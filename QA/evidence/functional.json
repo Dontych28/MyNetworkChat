@@ -1,0 +1,16 @@
+{
+  "run": "functional",
+  "utc": "2026-12-22T08:20:35Z",
+  "exe_sha256": "600b4e42cd8ff6da56bbc09ae6a92abd7b53a4e99a7442941b9830b5f0c6e5f9",
+  "beacon_intervals_s": [
+    3.02,
+    3.016
+  ],
+  "simulated_peers": {
+    "1206": "127.0.0.22",
+    "1207": "127.0.0.23",
+    "1208": "127.0.0.24"
+  },
+  "exit_s": 0.045,
+  "status": "PASS"
+}

@@ -1,0 +1,6 @@
+000.717   0 messages | {'handles': 168, 'threads': 8, 'private_bytes': 2514944, 'working_set': 12136448}
+000.969  50 messages | {'handles': 168, 'threads': 8, 'private_bytes': 2514944, 'working_set': 12140544}
+001.283 100 messages | {'handles': 168, 'threads': 8, 'private_bytes': 2514944, 'working_set': 12140544}
+001.561 150 messages | {'handles': 168, 'threads': 8, 'private_bytes': 2514944, 'working_set': 12140544}
+001.802 200 messages | {'handles': 168, 'threads': 8, 'private_bytes': 2514944, 'working_set': 12140544}
+001.840 200 new TCP connections / 200 correct ACK; /exit = 0 in 0.038 s.

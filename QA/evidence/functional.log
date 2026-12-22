@@ -1,0 +1,14 @@
+000.030 UDP 127.0.0.21:49500 -> 127.0.0.22:49500  ITTOP|1|HELLO|1205|Oleg|
+003.050 UDP 127.0.0.21:49500 -> 127.0.0.22:49500  ITTOP|1|HELLO|1205|Oleg|
+006.066 UDP 127.0.0.21:49500 -> 127.0.0.22:49500  ITTOP|1|HELLO|1205|Oleg|
+006.337 Three loopback peers in /list:
+В сети: 3
+1206  Misha  127.0.0.22
+1207  Nazar  127.0.0.23
+1208  Artem  127.0.0.24
+006.338 TCP received ITTOP|1|MSG|1205|Oleg|Привет | Misha  ; sent ITTOP|1|ACK|1206|Misha|
+006.338 TCP received ITTOP|1|MSG|1205|Oleg|Привет | Nazar  ; sent ITTOP|1|ACK|1207|Nazar|
+006.339 TCP received ITTOP|1|MSG|1205|Oleg|Привет | Artem  ; sent ITTOP|1|ACK|1208|Artem|
+006.890 BYE removed 1208; others remain.
+018.391 After silence > 10 s: В сети: 0
+018.436 /exit: sent BYE; process exit 0 in 0.045 s

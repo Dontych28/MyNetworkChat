@@ -1,0 +1,8 @@
+udp b'ITTOP|1|HELLO|1205|Oleg|' VALID
+tcp b'ITTOP|1|ACK|1205|Oleg|\n' VALID
+udp b'' INVALID
+udp b'NOTE' INVALID
+udp b'ITTOP|2|HELLO|1205|Oleg|' INVALID
+udp b'ITTOP|1|HELLO|1205' INVALID
+tcp b'ITTOP|1|MSG|1205|Oleg|text' INVALID
+PASS: 7 / 7; offline parser, no sockets.

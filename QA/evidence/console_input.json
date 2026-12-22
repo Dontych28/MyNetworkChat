@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "exe": "MyNetworkChat.exe",
+  "method": "Win32 WriteConsoleInputW -> real CONIN$ / ReadConsoleW (hidden console)",
+  "cursor_before": [
+    0,
+    6
+  ],
+  "enqueue_ms": 2.2,
+  "cursor_after_typing": [
+    89,
+    12
+  ],
+  "alive_before_enter": true,
+  "cursor_after_enter": [
+    0,
+    14
+  ],
+  "chars": 699,
+  "utf8_bytes": 1299,
+  "spaces": 99,
+  "wire_bytes_equal": true,
+  "exit_code": 0,
+  "exit_s": 0.082
+}

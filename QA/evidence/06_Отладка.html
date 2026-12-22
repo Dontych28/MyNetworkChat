@@ -1,0 +1,13 @@
+<!doctype html><meta charset="UTF-8"><style>
+    *{box-sizing:border-box}html,body{margin:0;background:#fff;color:#17212b;font:22px "Segoe UI",sans-serif}main{padding:25px 35px}small{font:600 16px "Segoe UI";color:#38576d}h1{font:700 33px "Segoe UI";margin:8px 0 7px}p{margin:9px 0 16px;line-height:1.28}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #becbd2;border-left:5px solid #36566c;padding:14px 18px;font:21px/1.35 Consolas,"Courier New",monospace;margin:0}footer{margin-top:15px;color:#31495a;font:18px/1.35 "Segoe UI"}address{font:15px "Segoe UI";color:#455c68;margin-top:12px}</style><main><small>MyNetworkChat · Debug x64 · Windows / loopback</small><h1>Остановка после accept: активные потоки</h1><p>Данные сняты отладчиком Visual Studio Insiders. Печатный вид, не снимок его интерфейса.</p><pre>MyNetworkChat.cpp:297  client != (SOCKET)-1
+Поток остановки: 11064   client = 672
+TcpServer::run
+
+TID 21460: Console::read
+TID 19248: 00007ff9fa21a0c4
+TID 2436: 00007ff9fa21a0c4
+TID 19756: 00007ff9fa21a0c4
+TID 10192: 00007ff9fa216f44
+TID 11064: TcpServer::run
+TID 5672: UdpSocket::receive
+TID 21184: _Thrd_sleep_for → std::this_thread::sleep_for&lt;__int64,std::ratio&lt;1,1000&gt;&gt;</pre><footer>Полные доступные стеки всех потоков находятся в debug_stacks.json.</footer><address>Источник: debug_stacks.json, debugger.log. Печатное представление протокола проверки.</address></main>

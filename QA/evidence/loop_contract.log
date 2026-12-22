@@ -1,0 +1,8 @@
+UDP sent: b'' 0 bytes
+UDP sent: b'HELLO' 5 bytes
+UDP sent: b'ITTOP|1|HELLO|1288' 18 bytes
+TCP no LF: reply = b''
+/list: В сети: 0
+MSG: ITTOP|1|MSG|1206|Misha|Проверка после примеров
+ACK: ITTOP|1|ACK|1205|Oleg|
+/exit: 0 in 0.023 s

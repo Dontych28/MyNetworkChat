@@ -1,0 +1,14 @@
+<!doctype html><meta charset="UTF-8"><style>
+    *{box-sizing:border-box}html,body{margin:0;background:#fff;color:#17212b;font:22px "Segoe UI",sans-serif}main{padding:25px 35px}small{font:600 16px "Segoe UI";color:#38576d}h1{font:700 33px "Segoe UI";margin:8px 0 7px}p{margin:9px 0 16px;line-height:1.28}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #becbd2;border-left:5px solid #36566c;padding:14px 18px;font:21px/1.35 Consolas,"Courier New",monospace;margin:0}footer{margin-top:15px;color:#31495a;font:18px/1.35 "Segoe UI"}address{font:15px "Segoe UI";color:#455c68;margin-top:12px}</style><main><small>MyNetworkChat · Release x64 · 600b4e42cd8ff6da · Windows / loopback</small><h1>UDP: маяки и обнаружение трёх соседей</h1><p>Пакеты получил тестовый UDP-сокет. Это журнал loopback, не окно Wireshark.</p><pre>000.030 UDP 127.0.0.21:49500 -&gt; 127.0.0.22:49500  ITTOP|1|HELLO|1205|Oleg|
+003.050 UDP 127.0.0.21:49500 -&gt; 127.0.0.22:49500  ITTOP|1|HELLO|1205|Oleg|
+006.066 UDP 127.0.0.21:49500 -&gt; 127.0.0.22:49500  ITTOP|1|HELLO|1205|Oleg|
+
+Интервалы: 3.02 с / 3.016 с
+
+Вывод /list:
+1206  Misha  127.0.0.22
+1207  Nazar  127.0.0.23
+1208  Artem  127.0.0.24
+006.338 TCP received ITTOP|1|MSG|1205|Oleg|Привет | Misha  ; sent ITTOP|1|ACK|1206|Misha|
+006.338 TCP received ITTOP|1|MSG|1205|Oleg|Привет | Nazar  ; sent ITTOP|1|ACK|1207|Nazar|
+006.339 TCP received ITTOP|1|MSG|1205|Oleg|Привет | Artem  ; sent ITTOP|1|ACK|1208|Artem|</pre><footer>После BYE запись 1208 исчезла. После 11,25 с молчания список опустел.</footer><address>Источник: functional.log, functional.json. Печатное представление протокола проверки.</address></main>

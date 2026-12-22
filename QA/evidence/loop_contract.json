@@ -1,0 +1,10 @@
+{
+  "release_sha256": "600b4e42cd8ff6da56bbc09ae6a92abd7b53a4e99a7442941b9830b5f0c6e5f9",
+  "status": "PASS",
+  "target": "127.0.0.51:49500",
+  "peer_count": 0,
+  "valid_msg_delivered": true,
+  "ack": "ITTOP|1|ACK|1205|Oleg|",
+  "exit_code": 0,
+  "exit_s": 0.023
+}

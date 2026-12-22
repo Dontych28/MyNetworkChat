@@ -1,0 +1,19 @@
+# Local Visual Studio sessions and build intermediates.
+.vs/
+build/
+*.vcxproj.user
+*.suo
+__pycache__/
+*.pyc
+/x64/*
+!/x64/Release/
+/x64/Release/*
+!/x64/Release/MyNetworkChat.exe
+
+# Temporary document previews and debugger IPC data stay on the workstation.
+/QA/проверка_верстки/
+/QA/evidence/*.pid
+/QA/evidence/*.go
+/QA/evidence/debug*.peer.log
+# The raw UI log contains a machine path. Its FAIL result is kept in debugger_ui.json.
+/QA/evidence/debugger_ui.log

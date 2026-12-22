@@ -1,0 +1,139 @@
+﻿{
+    "status":  "PASS",
+    "file":  "MyNetworkChat.cpp",
+    "line":  297,
+    "condition":  "client != (SOCKET)-1",
+    "debug_sha256":  "A7BD935226BAEA6B13D9F1016C120B9F51251F54D5F7886932D524A48C7C8CDA",
+    "hit_thread":  11064,
+    "frame":  "TcpServer::run",
+    "client":  "672",
+    "threads":  [
+                    {
+                        "tid":  21460,
+                        "name":  null,
+                        "frames":  [
+                                       "00007ff9fa2164b4",
+                                       "00007ff9f795aefd",
+                                       "_read_nolock",
+                                       "_read",
+                                       "common_refill_and_read_nolock\u003cchar\u003e",
+                                       "__acrt_stdio_refill_and_read_narrow_nolock",
+                                       "_fgetc_nolock",
+                                       "fgetc",
+                                       "std::_Fgetc\u003cchar\u003e",
+                                       "std::basic_filebuf\u003cchar,std::char_traits\u003cchar\u003e\u003e::uflow",
+                                       "std::basic_filebuf\u003cchar,std::char_traits\u003cchar\u003e\u003e::underflow",
+                                       "std::basic_streambuf\u003cchar,std::char_traits\u003cchar\u003e\u003e::sgetc",
+                                       "std::getline\u003cchar,std::char_traits\u003cchar\u003e,std::allocator\u003cchar\u003e\u003e",
+                                       "std::getline\u003cchar,std::char_traits\u003cchar\u003e,std::allocator\u003cchar\u003e\u003e",
+                                       "Console::read",
+                                       "commands",
+                                       "chat",
+                                       "main",
+                                       "invoke_main",
+                                       "__scrt_common_main_seh",
+                                       "__scrt_common_main",
+                                       "mainCRTStartup",
+                                       "00007ff9f8b8dda7",
+                                       "00007ff9fa179c6c"
+                                   ]
+                    },
+                    {
+                        "tid":  19248,
+                        "name":  null,
+                        "frames":  [
+                                       "00007ff9fa21a0c4",
+                                       "00007ff9fa0d4d0e",
+                                       "00007ff9f8b8dda7",
+                                       "00007ff9fa179c6c"
+                                   ]
+                    },
+                    {
+                        "tid":  2436,
+                        "name":  null,
+                        "frames":  [
+                                       "00007ff9fa21a0c4",
+                                       "00007ff9fa0d4d0e",
+                                       "00007ff9f8b8dda7",
+                                       "00007ff9fa179c6c"
+                                   ]
+                    },
+                    {
+                        "tid":  19756,
+                        "name":  null,
+                        "frames":  [
+                                       "00007ff9fa21a0c4",
+                                       "00007ff9fa0d4d0e",
+                                       "00007ff9f8b8dda7",
+                                       "00007ff9fa179c6c"
+                                   ]
+                    },
+                    {
+                        "tid":  10192,
+                        "name":  "WindhawkMainLoopThreadAttachExempt",
+                        "frames":  [
+                                       "00007ff9fa216f44",
+                                       "00007ff9f795ab53",
+                                       "00007ff9f795aa21",
+                                       "00007ff9d15ad1ad",
+                                       "00007ff9d15ad846",
+                                       "00007ff9d15ad7d7",
+                                       "00007ff9d15ad7fc",
+                                       "00007ff9f8b8dda7",
+                                       "00007ff9fa179c6c"
+                                   ]
+                    },
+                    {
+                        "tid":  11064,
+                        "name":  null,
+                        "frames":  [
+                                       "TcpServer::run",
+                                       "chat::__l2::\u003clambda_2\u003e::operator()",
+                                       "chat::__l2::\u003clambda_1\u003e::()::__l2::\u003clambda_1\u003e::operator()",
+                                       "std::invoke\u003c``chat\u0027::`2\u0027::\u003clambda_1\u003e::operator()\u003c`chat\u0027::`2\u0027::\u003clambda_2\u003e\u003e\u0027::`2\u0027::\u003clambda_1\u003e,std::stop_token\u003e",
+                                       "std::thread::_Invoke\u003cstd::tuple\u003c``chat\u0027::`2\u0027::\u003clambda_1\u003e::operator()\u003c`chat\u0027::`2\u0027::\u003clambda_2\u003e\u003e\u0027::`2\u0027::\u003clambda_1\u003e,std::stop_token\u003e,0,1\u003e",
+                                       "thread_start\u003cunsigned int (__cdecl*)(void *),1\u003e",
+                                       "00007ff9f8b8dda7",
+                                       "00007ff9fa179c6c"
+                                   ]
+                    },
+                    {
+                        "tid":  5672,
+                        "name":  null,
+                        "frames":  [
+                                       "00007ff9fa216474",
+                                       "00007ff9f643951a",
+                                       "00007ff9f64391f2",
+                                       "00007ff9f95f10b1",
+                                       "Socket::ready",
+                                       "UdpSocket::receive",
+                                       "chat::__l2::\u003clambda_3\u003e::operator()",
+                                       "chat::__l2::\u003clambda_1\u003e::()::__l2::\u003clambda_1\u003e::operator()",
+                                       "std::invoke\u003c``chat\u0027::`2\u0027::\u003clambda_1\u003e::operator()\u003c`chat\u0027::`2\u0027::\u003clambda_3\u003e\u003e\u0027::`2\u0027::\u003clambda_1\u003e,std::stop_token\u003e",
+                                       "std::thread::_Invoke\u003cstd::tuple\u003c``chat\u0027::`2\u0027::\u003clambda_1\u003e::operator()\u003c`chat\u0027::`2\u0027::\u003clambda_3\u003e\u003e\u0027::`2\u0027::\u003clambda_1\u003e,std::stop_token\u003e,0,1\u003e",
+                                       "thread_start\u003cunsigned int (__cdecl*)(void *),1\u003e",
+                                       "00007ff9f8b8dda7",
+                                       "00007ff9fa179c6c"
+                                   ]
+                    },
+                    {
+                        "tid":  21184,
+                        "name":  null,
+                        "frames":  [
+                                       "00007ff9fa216a74",
+                                       "00007ff9fa1831a4",
+                                       "00007ff9f79cccc1",
+                                       "_Thrd_sleep_for",
+                                       "std::this_thread::sleep_until\u003cstd::chrono::steady_clock,std::chrono::duration\u003c__int64,std::ratio\u003c1,1000000000\u003e\u003e\u003e",
+                                       "std::this_thread::sleep_for\u003c__int64,std::ratio\u003c1,1000\u003e\u003e",
+                                       "chat::__l2::\u003clambda_4\u003e::operator()",
+                                       "chat::__l2::\u003clambda_1\u003e::()::__l2::\u003clambda_1\u003e::operator()",
+                                       "std::invoke\u003c``chat\u0027::`2\u0027::\u003clambda_1\u003e::operator()\u003c`chat\u0027::`2\u0027::\u003clambda_4\u003e\u003e\u0027::`2\u0027::\u003clambda_1\u003e,std::stop_token\u003e",
+                                       "std::thread::_Invoke\u003cstd::tuple\u003c``chat\u0027::`2\u0027::\u003clambda_1\u003e::operator()\u003c`chat\u0027::`2\u0027::\u003clambda_4\u003e\u003e\u0027::`2\u0027::\u003clambda_1\u003e,std::stop_token\u003e,0,1\u003e",
+                                       "thread_start\u003cunsigned int (__cdecl*)(void *),1\u003e",
+                                       "00007ff9f8b8dda7",
+                                       "00007ff9fa179c6c"
+                                   ]
+                    }
+                ]
+}

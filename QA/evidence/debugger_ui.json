@@ -1,0 +1,8 @@
+﻿{
+    "status":  "FAIL",
+    "file":  "MyNetworkChat.cpp",
+    "line":  297,
+    "condition":  "client != (SOCKET)-1",
+    "debug_sha256":  "A7BD935226BAEA6B13D9F1016C120B9F51251F54D5F7886932D524A48C7C8CDA",
+    "error":  "No breakpoint; mode="
+}

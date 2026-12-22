@@ -1,0 +1,9 @@
+<!doctype html><meta charset="UTF-8"><style>
+    *{box-sizing:border-box}html,body{margin:0;background:#fff;color:#17212b;font:22px "Segoe UI",sans-serif}main{padding:25px 35px}small{font:600 16px "Segoe UI";color:#38576d}h1{font:700 33px "Segoe UI";margin:8px 0 7px}p{margin:9px 0 16px;line-height:1.28}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #becbd2;border-left:5px solid #36566c;padding:14px 18px;font:21px/1.35 Consolas,"Courier New",monospace;margin:0}footer{margin-top:15px;color:#31495a;font:18px/1.35 "Segoe UI"}address{font:15px "Segoe UI";color:#455c68;margin-top:12px}</style><main><small>MyNetworkChat · Release x64 · 600b4e42cd8ff6da · Windows / loopback</small><h1>Проверка формата: 7 контрольных примеров</h1><p>Примеры поданы тому же парсеру, который разбирает пакеты в чате. Сеть не использовалась.</p><pre>udp b&#x27;ITTOP|1|HELLO|1205|Oleg|&#x27; VALID
+tcp b&#x27;ITTOP|1|ACK|1205|Oleg|\n&#x27; VALID
+udp b&#x27;&#x27; INVALID
+udp b&#x27;NOTE&#x27; INVALID
+udp b&#x27;ITTOP|2|HELLO|1205|Oleg|&#x27; INVALID
+udp b&#x27;ITTOP|1|HELLO|1205&#x27; INVALID
+tcp b&#x27;ITTOP|1|MSG|1205|Oleg|text&#x27; INVALID
+PASS: 7 / 7; offline parser, no sockets.</pre><footer>VALID означает приём корректного формата; INVALID означает ожидаемый отказ парсера.</footer><address>Источник: formats.py, formats.log. Печатное представление протокола проверки.</address></main>
