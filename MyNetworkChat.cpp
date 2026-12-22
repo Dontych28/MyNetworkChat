@@ -106,6 +106,9 @@ std::optional<Packet> decode(string data, bool tcp) {
     }
     p.text = data.substr(pos);
     if (!valid_id(p.id) || !valid_nick(p.nick)) return {};
+    // Некоторые клиенты добавляют один лишний | после пустого поля. Это не относится к MSG.
+    bool control = tcp ? p.type == "ACK" : (p.type == "HELLO" || p.type == "BYE");
+    if (control && p.text == "|") p.text.clear();
     if (!tcp && (p.type == "HELLO" || p.type == "BYE") && p.text.empty()) return p;
     if (tcp && ((p.type == "ACK" && p.text.empty()) || (p.type == "MSG" && printable(p.text)))) return p;
     return {};
