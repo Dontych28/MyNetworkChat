@@ -3,7 +3,6 @@
 #define NOMINMAX
 #include <winsock2.h>
 #include <ws2tcpip.h>
-#include <iphlpapi.h>
 #include <windows.h>
 #include <io.h>
 #include <fcntl.h>
@@ -25,6 +24,8 @@ using std::string;
 using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
 constexpr unsigned short Port = 49500;
+// Широковещательный адрес сети аудитории. Для другой подсети измени его и пересобери проект.
+constexpr char BROADCAST_IP[] = "10.1.255.255";
 constexpr size_t MaxFrame = 32768;
 constexpr auto IoTimeout = 2s;
 
@@ -183,30 +184,8 @@ Settings settings(int argc, char** argv) {
         else throw std::runtime_error("Параметры: [--local] [--bind IPv4] [--broadcast IPv4]");
     }
     if (loopback && !bound) cfg.local = parse_ip("127.0.0.1");
-    if (loopback && cfg.destinations.empty()) cfg.destinations.push_back(cfg.local);
-    if (!cfg.destinations.empty()) return cfg;
-    // Ограниченный broadcast из задания + адреса активных подсетей (включая ПК с несколькими адаптерами).
-    cfg.destinations.push_back(INADDR_BROADCAST);
-    ULONG size = 16384, status = ERROR_BUFFER_OVERFLOW;
-    std::vector<unsigned char> buffer;
-    constexpr ULONG flags = GAA_FLAG_SKIP_ANYCAST | GAA_FLAG_SKIP_MULTICAST | GAA_FLAG_SKIP_DNS_SERVER;
-    for (int attempt = 0; attempt < 3 && status == ERROR_BUFFER_OVERFLOW; ++attempt) {
-        buffer.resize(size);
-        status = GetAdaptersAddresses(AF_INET, flags, nullptr, reinterpret_cast<IP_ADAPTER_ADDRESSES*>(buffer.data()), &size);
-    }
-    if (status != NO_ERROR) return cfg;
-    for (auto a = reinterpret_cast<IP_ADAPTER_ADDRESSES*>(buffer.data()); a; a = a->Next) {
-        if (a->OperStatus != IfOperStatusUp || a->IfType == IF_TYPE_SOFTWARE_LOOPBACK) continue;
-        for (auto u = a->FirstUnicastAddress; u; u = u->Next) {
-            if (!u->Address.lpSockaddr || u->Address.lpSockaddr->sa_family != AF_INET) continue;
-            const auto ip = reinterpret_cast<sockaddr_in*>(u->Address.lpSockaddr)->sin_addr.s_addr;
-            const auto bits = u->OnLinkPrefixLength;
-            if (bits == 0 || bits > 30 || (bound && cfg.local != INADDR_ANY && cfg.local != ip)) continue;
-            Ip broadcast = ip | htonl(0xffffffffUL >> bits);
-            if (std::find(cfg.destinations.begin(), cfg.destinations.end(), broadcast) == cfg.destinations.end())
-                cfg.destinations.push_back(broadcast);
-        }
-    }
+    if (cfg.destinations.empty())
+        cfg.destinations.push_back(loopback ? cfg.local : parse_ip(BROADCAST_IP));
     return cfg;
 }
 
