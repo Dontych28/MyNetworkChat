@@ -1,6 +1,6 @@
 // MyNetworkChat: учебный одноранговый чат для Windows, протокол ITTOP/1.
-#define WIN32_LEAN_AND_MEAN
-#define NOMINMAX
+// UDP: обнаружение через HELLO/BYE; TCP: личные сообщения через MSG/ACK.
+// В сеть передаётся строка UTF-8, а не двоичное представление структуры C++.
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <windows.h>
@@ -124,7 +124,7 @@ string format_ip(Ip ip) {
     return text;
 }
 sockaddr_in endpoint(Ip ip, unsigned short port = Port) {
-    sockaddr_in a{}; a.sin_family = AF_INET; a.sin_addr.s_addr = ip; a.sin_port = htons(port);
+    sockaddr_in a{}; a.sin_family = AF_INET; a.sin_addr.S_un.S_addr = ip; a.sin_port = htons(port);
     return a;
 }
 void require(bool ok, const char* action) {
@@ -134,7 +134,7 @@ class Winsock {
 public:
     Winsock() {
         WSADATA data{};
-        int error = WSAStartup(MAKEWORD(2, 2), &data);
+        int error = WSAStartup(0x0202, &data);
         if (error) throw std::runtime_error("WSAStartup: " + std::to_string(error));
     }
     ~Winsock() { WSACleanup(); }
@@ -162,7 +162,7 @@ public:
         auto us = std::chrono::duration_cast<std::chrono::microseconds>(deadline - Clock::now()).count();
         if (us <= 0) return false;
         timeval wait{long(us / 1000000), long(us % 1000000)};
-        fd_set io{}, bad{}; FD_SET(s, &io); FD_SET(s, &bad);
+        fd_set io{1, {s}}, bad = io; // В каждой группе select один и тот же сокет.
         int n = select(0, writing ? nullptr : &io, writing ? &io : nullptr, &bad, &wait);
         require(n != SOCKET_ERROR, "select");
         return n > 0;
@@ -210,7 +210,7 @@ public:
         char data[2048]; sockaddr_in from{}; int size = sizeof from;
         int n = recvfrom(sock.get(), data, sizeof data, 0, reinterpret_cast<sockaddr*>(&from), &size);
         if (n <= 0) return {};
-        if (auto p = decode(string(data, n), false)) return std::pair{*p, from.sin_addr.s_addr};
+        if (auto p = decode(string(data, n), false)) return std::pair{*p, from.sin_addr.S_un.S_addr};
         return {};
     }
 };
