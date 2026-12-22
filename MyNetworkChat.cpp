@@ -20,10 +20,10 @@
 using std::string;
 using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
-constexpr unsigned short Port = 49500;
-constexpr char BROADCAST_IP[] = "10.1.255.255";
-constexpr size_t MaxFrame = 32768;
-constexpr auto IoTimeout = 2s;
+constexpr unsigned short chat_port = 49500;
+constexpr char broadcast_ip[] = "10.1.255.255";
+constexpr size_t max_frame = 32768;
+constexpr auto io_timeout = 2s;
 
 string utf8(const std::wstring& w) {
     int n = int(w.size());
@@ -61,7 +61,7 @@ public:
         wchar_t buf[512];
         do {
             if (!ReadConsoleW(in, buf, DWORD(std::size(buf)), &count, nullptr) || !count) return false;
-            if (line.size() <= MaxFrame) line.append(buf, count);
+            if (line.size() <= max_frame) line.append(buf, count);
         } while (buf[count - 1] != L'\n');
         if (line.starts_with(L"\x1a")) return false;
         while (!line.empty() && (line.back() == L'\r' || line.back() == L'\n')) line.pop_back();
@@ -85,7 +85,7 @@ string encode(const Packet& p, bool tcp) {
     return "ITTOP|1|" + p.type + "|" + p.id + "|" + p.nick + "|" + p.text + (tcp ? "\n" : "");
 }
 std::optional<Packet> decode(string data, bool tcp) {
-    if (data.size() > MaxFrame || !data.starts_with("ITTOP|1|")) return {};
+    if (data.size() > max_frame || !data.starts_with("ITTOP|1|")) return {};
     if (tcp) {
         if (data.back() != '\n') return {};
         data.pop_back();
@@ -119,7 +119,7 @@ string format_ip(Ip ip) {
     InetNtopA(AF_INET, &addr, text, sizeof(text));
     return text;
 }
-sockaddr_in endpoint(Ip ip, unsigned short port = Port) {
+sockaddr_in endpoint(Ip ip, unsigned short port = chat_port) {
     sockaddr_in a{}; a.sin_family = AF_INET; a.sin_addr.S_un.S_addr = ip; a.sin_port = htons(port);
     return a;
 }
@@ -181,7 +181,7 @@ Settings settings(int argc, char** argv) {
     }
     if (loopback && !bound) cfg.local = parse_ip("127.0.0.1");
     if (cfg.destinations.empty())
-        cfg.destinations.push_back(loopback ? cfg.local : parse_ip(BROADCAST_IP));
+        cfg.destinations.push_back(loopback ? cfg.local : parse_ip(broadcast_ip));
     return cfg;
 }
 
@@ -190,7 +190,7 @@ class UdpSocket {
 public:
     explicit UdpSocket(Ip local) {
         sock.option(SO_EXCLUSIVEADDRUSE); sock.option(SO_BROADCAST);
-        sock.bind_to(local, Port); sock.nonblock();
+        sock.bind_to(local, chat_port); sock.nonblock();
     }
     bool announce(const string& data, const std::vector<Ip>& targets) const {
         bool sent = false;
@@ -224,7 +224,7 @@ public:
     }
     static std::optional<Packet> read(const Socket& sock, Clock::time_point end) {
         string data; char buf[2048];
-        while (data.size() < MaxFrame && sock.ready(false, end)) {
+        while (data.size() < max_frame && sock.ready(false, end)) {
             int n = recv(sock.get(), buf, sizeof buf, 0);
             if (n == SOCKET_ERROR && WSAGetLastError() == WSAEWOULDBLOCK) continue;
             if (n <= 0) return {};
@@ -242,7 +242,7 @@ public:
         Socket sock{SOCK_STREAM}; sock.nonblock();
         if (local != INADDR_ANY) sock.bind_to(local, 0);
         auto a = endpoint(ip);
-        auto end = Clock::now() + IoTimeout;
+        auto end = Clock::now() + io_timeout;
         if (connect(sock.get(), reinterpret_cast<sockaddr*>(&a), sizeof a) == SOCKET_ERROR) {
             require(WSAGetLastError() == WSAEWOULDBLOCK, "connect");
             if (!sock.ready(true, end)) throw std::runtime_error("Нет соединения: время ожидания истекло.");
@@ -251,7 +251,7 @@ public:
             if (err) throw std::runtime_error("Соединение: WinSock " + std::to_string(err));
         }
         auto data = encode(msg, true);
-        if (data.size() > MaxFrame) throw std::runtime_error("Сообщение слишком длинное.");
+        if (data.size() > max_frame) throw std::runtime_error("Сообщение слишком длинное.");
         TcpStream::write(sock, data, end);
         auto reply = TcpStream::read(sock, end);
         if (!reply || reply->type != "ACK" || reply->id != expected) throw std::runtime_error("Нет корректного ACK.");
@@ -261,7 +261,7 @@ class TcpServer {
     Socket listener{SOCK_STREAM};
 public:
     explicit TcpServer(Ip ip) {
-        listener.option(SO_EXCLUSIVEADDRUSE); listener.bind_to(ip, Port); listener.nonblock();
+        listener.option(SO_EXCLUSIVEADDRUSE); listener.bind_to(ip, chat_port); listener.nonblock();
         require(listen(listener.get(), SOMAXCONN) == 0, "listen");
     }
     void run(std::stop_token stop, const string& ack, Console& console) const {
@@ -271,7 +271,7 @@ public:
             if (client == INVALID_SOCKET) continue;
             try {
                 Socket sock{client}; sock.nonblock();
-                auto end = Clock::now() + IoTimeout;
+                auto end = Clock::now() + io_timeout;
                 auto p = TcpStream::read(sock, end);
                 if (!p || p->type != "MSG") continue;
                 console.print("[" + p->id + " " + p->nick + "] " + p->text);
