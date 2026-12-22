@@ -1,0 +1,19 @@
+{
+  "binary_sha256": "6c8c70c9a1d356e72006b4f42f39f19ea7d1cfe94d36ca88be075166e6da91a8",
+  "scope": "Windows loopback; synthetic peers",
+  "offline_cases": 19,
+  "udp_list_after_hello_and_bye": [
+    "MyNetworkChat | UDP + TCP 49500",
+    "ID (4 цифры, например 1205):",
+    "Имя:",
+    "Команды: /list   /msg ID текст   /exit",
+    "В сети: 2",
+    "1206_2  PeerA  127.0.0.40",
+    "1207  PeerB  127.0.0.41",
+    "В сети: 1",
+    "1207  PeerB  127.0.0.41",
+    "Сетевые потоки завершены."
+  ],
+  "exit": 0,
+  "status": "PASS"
+}
