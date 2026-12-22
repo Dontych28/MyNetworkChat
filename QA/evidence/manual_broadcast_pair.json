@@ -1,0 +1,8 @@
+{
+  "run": "pair",
+  "utc": "2026-12-22T08:49:21Z",
+  "exe_sha256": "ee67a8cb424d857c766141e80f4b61da714a7384ee781e2f00de892ed9379768",
+  "A_exit_s": 0.094,
+  "B_exit_s": 0.047,
+  "status": "PASS"
+}

@@ -17,3 +17,7 @@ __pycache__/
 /QA/evidence/debug*.peer.log
 # The raw UI log contains a machine path. Its FAIL result is kept in debugger_ui.json.
 /QA/evidence/debugger_ui.log
+
+# Scratch output of the one-line cl build from the repository root.
+/MyNetworkChat.exe
+/MyNetworkChat.obj
